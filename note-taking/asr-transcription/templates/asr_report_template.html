@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!-- ASR 对比报告模板 — 复制修改。九节结构，自包含 CSS，可直接双击打开 / 发公众号。
+     生成建议：用 execute_code 以 Python f-string 构建数据表（锚点矩阵/评分/成本），
+     锚点表用「音频A / 音频B」双列，支撑"测转写必须先控制音频变量"的论点。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>录音转写引擎横评报告</title>
+<style>
+:root{--ink:#1a2333;--sub:#5a6b85;--line:#e3e9f2;--bg:#f6f8fb;--good:#0e9f6e;--warn:#d97706;--bad:#dc2626;--accent:#2563eb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 24px 60px}
+header.hero{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-radius:16px;padding:36px 40px;margin-bottom:28px}
+header.hero h1{font-size:26px;margin-bottom:8px}
+header.hero .sub{opacity:.85;font-size:14px}
+.meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:14px;font-size:13px;opacity:.9}
+h2{font-size:20px;margin:36px 0 14px;padding-left:12px;border-left:4px solid var(--accent)}
+p{margin:8px 0;font-size:14.5px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-radius:8px;overflow:hidden;margin:10px 0}
+th{background:#eef2f9;text-align:left;padding:9px 10px;font-weight:600;white-space:nowrap}
+td{padding:8px 10px;border-top:1px solid var(--line)}
+tr:hover td{background:#f8fafd}
+td.hl{background:#e8f5ee!important;font-weight:600}
+.note{font-size:12.5px;color:var(--sub)}
+ul{margin:8px 0 8px 22px;font-size:14.5px}
+.concl{background:#f0f6ff;border:1px solid #c9dbf8;border-radius:12px;padding:18px 22px;margin:14px 0}
+.footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+@media(max-width:720px){.wrap{padding:16px 10px 40px}table{font-size:12px}th,td{padding:6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>🎙️ 录音转写引擎横评报告</h1>
+  <div class="sub">【硬件A】 vs 【硬件B】 vs 【引擎清单】 | 2026 年 X 月实测</div>
+  <div class="meta">
+    <span>样本：【场景，时长】</span>
+    <span>音频：【设备 A 格式】 + 【设备 B 格式】</span>
+    <span>引擎：【硬件自带 × 2 + API × N + 免费 × 1】</span>
+  </div>
+</header>
+
+<h2>一、测试方法与样本</h2>
+<div class="card">
+  <p><b>控制变量设计</b>：同一内容由多设备同期录制 → 同一份音频喂所有引擎（双变量拆分：采集端 vs 模型端）。跨设备用<b>内容锚点</b>对齐（时间戳不可信）。</p>
+  <p class="note">⚠️ 局限：无人工金标准（未算 CER）；结论只对测试档位成立（如"免费版≠厂商真实力"）。</p>
+</div>
+
+<h2>二、音频质量：硬件采集端对比</h2>
+<!-- 表：编码/采样率/响度/动态范围/峰值(削波)/静音段检出，判定列 -->
+
+<h2>三、专业术语识别对比（核心）</h2>
+<!-- 锚点矩阵表：行=锚点（术语/品牌/数字/比喻），列=引擎，「音频A / 音频B」双列。
+     锚点集参考：英文产品名、Anthropic 类人名、渐进式披露、MCP、品牌名、80% 阈值、命令、比喻 -->
+
+<h2>四、综合评分</h2>
+<!-- 表：术语准确率 / 信息保留 / 幻觉控制 / 中文流畅度 / 综合（100 分制） -->
+
+<h2>五、幻觉与信息丢失</h2>
+<div class="card">
+  <p><b>幻觉（凭空编造）</b>：...</p>
+  <p><b>信息丢失</b>：...</p>
+  <p class="note">💡 幻觉比错译更危险：错译可猜，幻觉会直接误导纪要/复习。</p>
+</div>
+
+<h2>六、成本对比</h2>
+<!-- 表：方案 / 长期成本(会员年费折算 或 API 按量) / 免费额度 / 折算单价(元/小时) / 门槛
+     折算公式：年费 ÷ 12 ÷ 月度额度分钟 × 60 -->
+
+<h2>七、格式与可用性</h2>
+<!-- 表：输出格式(SRT/纯文本) / 说话人分离 / 时间戳 / 上手门槛(硬件即用 vs 注册+开通模型) -->
+
+<h2>八、结论与建议</h2>
+<div class="concl">
+  <p><b>质量排名：</b>...</p>
+  <ul>
+    <li>硬件二选一：...</li>
+    <li>API 最佳：...</li>
+    <li>避坑：...</li>
+  </ul>
+</div>
+
+<h2>九、踩坑记录（也是文章素材）</h2>
+<div class="card">
+  <ul>
+    <li>模型时效性（文档示例会过期，以控制台/模型列表 API 为准）</li>
+    <li>平台接口限制（URL-only、请求体上限、单段时长上限、未开通模型）</li>
+    <li>并发限流、SDK 返回类型变化</li>
+  </ul>
+</div>
+
+<div class="footer">
+  报告生成：【日期】｜ 样本：【来源】｜ 引擎版本：【列表】｜ 分析工具：ffmpeg + 锚点对比脚本
+  <br>数据可溯源：全部原始转写文件保存在【目录】
+</div>
+
+</div>
+</body>
+</html>
